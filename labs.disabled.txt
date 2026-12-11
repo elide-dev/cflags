@@ -29,10 +29,6 @@
 -mllvm
 -polly
 
-# linux-amd64.txt: CET instrumentation. Enforcement depends on CPU, kernel,
-# loader and all linked inputs. Benchmark separately from other hardening.
--fcf-protection=full
-
 # linux.txt: candidates now that the former JNI consumers are gone.
 # Test independently with PIC shared libraries and bundled dependencies.
 # -fno-semantic-interposition changes intra-DSO replacement semantics;

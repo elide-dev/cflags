@@ -80,6 +80,7 @@ Compiler features activated or facilitated by these flags:
 | LLD link optimization         | Linux         | `-Wl,-O2` string tail merging and branch-to-branch optimization          |
 | Microarch tuning              | Linux amd64   | `-mtune=znver3` (mirrors Rust `-Ztune-cpu=znver3`)                |
 | PAC + BTI                     | arm64 (both)  | `-mbranch-protection=standard`; runtime enforcement depends on platform and inputs           |
+| CET (IBT + shadow stack)      | Linux amd64   | `-fcf-protection=full`; runtime enforcement depends on CPU, kernel, loader and inputs        |
 | Mach-O fixup chains           | Darwin        | `-bind_at_load`, `-fixup_chains`, `-no_data_in_code_info`         |
 
 ### Phasing in
@@ -95,7 +96,6 @@ the live profile:
 - `-mllvm -polly` (requires a Polly-enabled build and measured benefit)
 - `-fbasic-block-sections=all` (requires a profile-driven layout pipeline)
 - `-fzero-call-used-regs=used-gpr`
-- `-fcf-protection=full`
 - `-U_FORTIFY_SOURCE`
 - `-D_FORTIFY_SOURCE=2`
 - `-D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_FAST`

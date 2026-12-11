@@ -8,4 +8,10 @@
 # Scheduling preference only; this does not require Zen 3 instructions.
 -mtune=znver3
 
-# CET and profile-driven basic-block layout remain opt-in; see labs.disabled.txt.
+# Intel CET instrumentation: IBT landing pads (endbr64) and shadow-stack
+# compatibility, recorded in each object's GNU property note. Backward
+# compatible: endbr64 is a NOP on CPUs without CET. Enforcement depends on
+# the CPU, kernel, loader and every linked input carrying the same note.
+-fcf-protection=full
+
+# Profile-driven basic-block layout remains opt-in; see labs.disabled.txt.
